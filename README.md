@@ -10,6 +10,26 @@ https://qqxhb.github.io/dongpo-exhibition/
 
 页面为单个 `index.html`，无外部依赖、无需构建。也可以下载后用浏览器双击打开。
 
+## 3D 展厅
+
+另有可走动的 3D 展厅，入口：
+
+https://qqxhb.github.io/dongpo-exhibition/3d/
+
+两种浏览方式：
+
+- **第一人称展厅**：以第一人称在展厅中行走，走近展品观看。
+- **纯文字浏览**：不进入第一人称模式，直接按顺序阅读展签与诗文，适合快速浏览或移动端。也可直接访问 https://qqxhb.github.io/dongpo-exhibition/3d/?view=text
+
+基本操作：
+
+- 点击展品：近读展签与诗文
+- 走近展品后按 `E`（或 `Enter`）：打开当前展品
+- `WASD` 或方向键：行走
+- `Esc`：返回
+
+3D 展厅位于仓库的 `3d/` 目录，依赖同目录下的 `vendor/three.min.js`，与根目录的平面版互不影响。
+
 ## 说明
 
 - 诗、词、文均按通行本录入，年份与地点依据苏轼年谱标注。
