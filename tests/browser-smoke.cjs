@@ -8,7 +8,7 @@ const os = require('node:os');
 const { chromium } = require('playwright');
 const root = path.resolve(__dirname, '..');
 const out = process.env.DONGPO_ARTIFACTS || path.join(os.tmpdir(), 'dongpo-review');
-const mime = {'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css','.svg':'image/svg+xml'};
+const mime = {'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css','.svg':'image/svg+xml','.jpg':'image/jpeg','.xml':'application/xml'};
 const server = http.createServer((req,res) => {
   const pathname = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
   const file = path.resolve(root, '.' + pathname + (pathname.endsWith('/')?'index.html':''));
@@ -28,6 +28,14 @@ async function check(name, fn) {await fn();console.log('PASS ' + name);}
   const page=await context.newPage();
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.goto(url);
+  await check('real preview image loads and leads to the 3D hall',async()=>{
+    const preview=page.locator('.hall-preview img');
+    await preview.scrollIntoViewIfNeeded();
+    await page.waitForFunction(()=>{const img=document.querySelector('.hall-preview img');return img.complete&&img.naturalWidth===1200;});
+    assert.match(await preview.getAttribute('alt'),/3D/);
+    assert.equal(await page.locator('.hall-preview a').getAttribute('href'),'3d/');
+    await page.goto(url);
+  });
   await check('desktop entrance, 17 works and complete search',async()=>{
     assert.equal(await page.locator('.hero-title span').first().evaluate(el=>getComputedStyle(el).opacity),'1');
     await page.screenshot({path:path.join(out,'desktop.png'),fullPage:false});
@@ -180,6 +188,29 @@ async function check(name, fn) {await fn();console.log('PASS ' + name);}
     await quiz.waitForTimeout(220);
     assert.match(await quiz.locator('.quiz-bar').innerText(),/二/);
     await animated.close();
+  });
+  await check('all 17 reading pages are usable without JavaScript',async()=>{
+    const staticContext=await browser.newContext({javaScriptEnabled:false,viewport:{width:390,height:844}});
+    const reader=await staticContext.newPage();
+    await reader.goto(url+'/poems/');
+    const links=await reader.locator('.work-card').evaluateAll(items=>items.map(a=>a.getAttribute('href')));
+    assert.equal(links.length,17);
+    for(const link of links){
+      const response=await reader.goto(url+'/poems/'+link);
+      assert.equal(response.status(),200);
+      assert.equal(await reader.locator('h1').count(),1);
+      assert.ok((await reader.locator('.work-text').innerText()).length>20);
+      assert.ok(await reader.locator('.work-context').isVisible());
+      assert.equal(await reader.locator('meta[property="og:image"]').count(),1);
+      assert.ok(await reader.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'mobile reading overflow: '+link);
+    }
+    await reader.goto(url+'/poems/ding-feng-bo/');
+    await reader.screenshot({path:path.join(out,'poem-mobile.png')});
+    await reader.setViewportSize({width:1440,height:1000});
+    await reader.reload();
+    await reader.waitForTimeout(100);
+    await reader.screenshot({path:path.join(out,'poem-desktop.png')});
+    await staticContext.close();
   });
   assert.deepEqual(errors,[]);
   console.log('Screenshots: '+out);

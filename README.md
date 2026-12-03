@@ -1,74 +1,85 @@
 # 东坡 · 苏轼诗词展
 
-苏轼（1037—1101）诗词线上展览：从雪泥鸿爪到黄州赤壁，从惠州到儋州，十五首诗词与两篇文，串起他的一生。
+> 他把人生的起落，写成了我们的日常。
 
-## 查看方式
+[![东坡苏轼诗词线上展览：山水月色与一蓑烟雨任平生](assets/images/dongpo-exhibition-cover.jpg)](https://qqxhb.github.io/dongpo-exhibition/)
 
-直接在浏览器打开：
+**十七篇诗文，六幕人生。读他的诗，也在诗里遇见自己。**
 
-https://qqxhb.github.io/dongpo-exhibition/
+从雪泥鸿爪到黄州赤壁，从西湖的雨到岭南的风。这里把苏轼的十五首诗词与两篇文章，放回他的人生里：不只有熟悉的名句，还有写下这些句子时，他正在经历的悲欢。
 
-页面是静态 HTML / CSS / JavaScript，无运行时外部依赖，无需安装包或构建。下载完整仓库后，可双击 `index.html` 打开。开发预览建议使用：
+**[开始观展](https://qqxhb.github.io/dongpo-exhibition/) · [走进 3D 展厅](https://qqxhb.github.io/dongpo-exhibition/3d/) · [选一篇读](https://qqxhb.github.io/dongpo-exhibition/poems/)**
+
+无需登录。手机可以直接阅读，电脑可以慢慢逛；不支持 3D 的设备也能完整读完全部作品。
+
+## 先看一眼
+
+| 循着诗文，读懂他的一生 | 走进山水与月色 |
+| --- | --- |
+| [![东坡诗词展首页：深色山水、月亮与清晰的观展入口](assets/images/dongpo-exhibition-home.jpg)](https://qqxhb.github.io/dongpo-exhibition/) | [![东坡 3D 展厅实景：中央诗碑与环绕的诗文展墙](assets/images/dongpo-3d-hall.jpg)](https://qqxhb.github.io/dongpo-exhibition/3d/) |
+
+以上为项目真实页面截图；点击图片即可进入对应体验。
+
+## 今天，想读哪一个东坡？
+
+- **遇到风雨时**：[《定风波·莫听穿林打叶声》](https://qqxhb.github.io/dongpo-exhibition/poems/ding-feng-bo/)——一蓑烟雨任平生。
+- **想念远方的人时**：[《水调歌头·明月几时有》](https://qqxhb.github.io/dongpo-exhibition/poems/shui-diao-ge-tou/)——但愿人长久，千里共婵娟。
+- **想换个角度时**：[《题西林壁》](https://qqxhb.github.io/dongpo-exhibition/poems/ti-xi-lin-bi/)——不识庐山真面目，只缘身在此山中。
+
+[查看全部 17 篇原文与创作背景](https://qqxhb.github.io/dongpo-exhibition/poems/)。每篇都有独立链接，方便收藏和分享；也可从作品页回到完整展览，继续了解那段人生。
+
+## 可以在这里做什么
+
+- **沿着六幕人生观展**：雪泥、湖山、赤壁、庐山、岭南与归，让诗文与苏轼的起落彼此照见。
+- **找一句熟悉的诗**：按作品名、词牌或正文诗句检索，直接跳到作品。
+- **在展厅里停一停**：3D 自由漫游、点击展品近读，也可切到[纯文字展厅](https://qqxhb.github.io/dongpo-exhibition/3d/?view=text)。
+- **借四句东坡给自己**：完成“东坡四问”，留下此刻选择的句谱；也可以随机拈一枚诗签。
+- **把喜欢的内容带走**：单首、单篇、整幕或全展生成长图，包含《前赤壁赋》《记承天寺夜游》。
+- **分几次慢慢读**：字号、横排设置和阅读位置保存在当前浏览器；再次访问可选择继续上次阅读。
+
+3D 操作：`WASD` / 方向键行走，拖动转视角，点击展品或靠近后按 `E` / `Enter` 近读，`Esc` 返回。触屏支持拖动视角与屏幕方向键。引擎在进入漫游后加载；加载失败会切到文字阅读。
+
+## 本地运行与部署
+
+纯静态 HTML / CSS / JavaScript，无运行时第三方服务、无需安装包或构建。下载完整仓库后，可双击 `index.html` 打开；开发预览建议：
 
 ```sh
 python3 -m http.server 4173 --bind 127.0.0.1
 ```
 
-访问 http://127.0.0.1:4173/ 。
+访问 [本地预览](http://127.0.0.1:4173/)。正式站点由 `main` 分支的 GitHub Pages 自动部署。
 
-## 观展与阅读
+## 内容、配图与搜索发现
 
-- 首页提供完整观展、作品选读和 3D 漫游三种路径。
-- 「作品目录」可搜索 17 篇诗文的题名、词牌与正文诗句，并直接跳到作品。
-- 正文底部提供阅读进度、字号调节和横排 / 展览排版切换；移动端默认横排。
-- 阅读位置与设置仅存于当前浏览器；再次访问可主动选择「继续上次阅读」。清理浏览器数据后会重置。浏览器禁用存储时仍可正常观展。
-- 单首、单篇、整幕与全展均可生成长图；全展包含两篇散文。
+- 诗、词、文按通行本录入，年份与地点沿用站内年谱标注；个别字句存在版本差异。导读展示写作背景，不提供逐字注释或白话译文。
+- 首页和 3D 配图为项目真实截图，分享封面沿用本站山水与印章设计，不依赖第三方图床。
+- 17 篇作品提供无需 JavaScript 的静态阅读页；全站补充独立标题、描述、canonical、Open Graph / Twitter 分享卡和结构化数据。
+- [站点地图](https://qqxhb.github.io/dongpo-exhibition/sitemap.xml)包含首页、3D 展厅、作品目录与 17 个单篇地址。网站所有者可在 Search Console 验证后提交；当前未代为提交，也不保证收录或排名。
+- 详细维护说明见 [搜索与分享说明](docs/discovery.md)；产品判断与上一轮体验优化见 [产品评审](docs/product-review.md)。
 
-## 3D 展厅
+## 维护与验证
 
-另有可走动的 3D 展厅，入口：
+| 路径 | 用途 |
+| --- | --- |
+| `index.html` / `assets/` | 主展览、观展导航、阅读工具、配图 |
+| `3d/data.js` | 3D 与独立阅读页共用的诗文数据 |
+| `3d/` | 文字展厅与按需加载的 3D 引擎 |
+| `poems/` | 已生成的作品目录和 17 篇静态阅读页 |
+| `scripts/build-discovery.cjs` | 生成阅读页、元信息与站点地图 |
+| `scripts/capture-previews.cjs` | 重拍真实页面与分享封面 |
 
-https://qqxhb.github.io/dongpo-exhibition/3d/
-
-两种浏览方式：
-
-- **第一人称展厅**：以第一人称在展厅中行走，走近展品观看。
-- **纯文字浏览**：不进入第一人称模式，直接按顺序阅读展签与诗文，适合快速浏览或移动端。也可直接访问 https://qqxhb.github.io/dongpo-exhibition/3d/?view=text
-
-纯文字入口不会请求 three.js 或初始化 WebGL，可用目录和上一篇 / 下一篇阅读全部 17 篇。进入 3D 时才加载本地引擎；加载失败或设备不支持 WebGL 时，自动切换文字阅读。3D 顶栏也提供文字阅读和返回主展览的入口。
-
-基本操作：
-
-- 点击展品：近读展签与诗文
-- 走近展品后按 `E`（或 `Enter`）：打开当前展品
-- `WASD` 或方向键：行走
-- `Esc`：返回
-
-3D 展厅位于仓库的 `3d/` 目录，依赖同目录下的 `vendor/three.min.js`，与根目录的平面版互不影响。
-
-## 说明
-
-- 诗、词、文均按通行本录入，年份与地点依据苏轼年谱标注。
-- 《前赤壁赋》《记承天寺夜游》标注为「文」，与诗词在版式上区分。
-- 站内提供「东坡四问」互动与长图导出，均为纯前端实现。
-
-## 项目结构与验证
-
-- `index.html`：主展览正文、原有诗签 / 四问 / 长图功能。
-- `assets/`：观展导航、检索、阅读偏好、弹窗管理，以及本地 SVG 山水插画。
-- `3d/`：独立文字阅读与按需加载的 3D 展厅。
-- `docs/product-review.md`：本次产品分析、改版范围与验收依据。
-
-无需依赖的内容与资源检查：
+修改诗文数据后，保持主展览正文同步，再执行：
 
 ```sh
+node scripts/build-discovery.cjs
 node --test tests/site.test.cjs
 ```
 
-浏览器回归（需环境中可解析 `playwright` 包；macOS 默认使用已安装的 Google Chrome，其他平台使用 Playwright Chromium）：
+浏览器回归和配图重拍需环境中可解析 `playwright` 包；macOS 默认使用已安装的 Google Chrome，其他平台使用 Playwright Chromium：
 
 ```sh
 node tests/browser-smoke.cjs
+node scripts/capture-previews.cjs
 ```
 
-脚本自建并关闭临时预览服务，截图默认保存在系统临时目录 `dongpo-review`，可通过 `DONGPO_ARTIFACTS` 指定目录。
+浏览器回归会自建并关闭临时服务，验证桌面与移动视口、检索、阅读偏好、互动、导出与 3D 降级。测试截图默认输出至系统临时目录 `dongpo-review`。真实 iPhone、Safari、微信内置浏览器与低端 Android 的表现仍需真机验证。
