@@ -20,6 +20,8 @@
     <h1 class="brand-title">可走进的展厅</h1>
   </div>
   <div class="hud-actions">
+    <a class="hud-btn" href="../">返回诗词展</a>
+    <button class="hud-btn" id="btnText" type="button">文字阅读</button>
     <button class="hud-btn" id="btnIndex" type="button">目录</button>
     <button class="hud-btn" id="btnHelp" type="button">操作</button>
   </div>
@@ -50,7 +52,7 @@
 <div class="start" id="start">
   <div class="start-inner">
     <p class="start-kicker">东坡 · 苏轼诗词展 <i></i> 3D 展厅</p>
-    <h1 class="start-title">走进东坡的<br>山水与月色</h1>
+    <h2 class="start-title">走进东坡的<br>山水与月色</h2>
     <p class="start-sub">六幕 · 十五首诗词 · 两篇文<br>一厅之内，从眉山走到儋州</p>
     <ul class="start-keys">
       <li><b>W A S D</b><span>行走</span></li>
@@ -64,7 +66,8 @@
       <button class="btn" id="btnFlat" type="button">纯文字浏览</button>
     </div>
     <p class="start-choose">「进入 3D 展厅」是 3D 漫游，可用键盘走动、拖拽转视角；<br>「纯文字浏览」不加载 3D 画面，直接按章节读全部诗文。</p>
-    <p class="start-note">触屏：单指拖动转视角，左下方向键行走，点提示条近读。<br>本页依赖已随附在本地的 three.js，无需联网。</p>
+    <p class="start-note" id="loadStatus" role="status" aria-live="polite">触屏：单指拖动转视角，左下方向键行走，点提示条近读。<br>3D 画面在进入后加载；纯文字浏览适合手机与轻量阅读。</p>
+    <a class="return-link" href="../">返回诗词展首页</a>
   </div>
 </div>
 
@@ -76,7 +79,7 @@
         <p class="flat-kicker">东坡 · 苏轼诗词展</p>
         <h1 class="flat-title">纯文字浏览</h1>
       </div>
-      <button class="btn btn-solid" id="btnEnter3D" type="button">进入 3D 展厅</button>
+      <div class="flat-actions"><a class="btn" href="../">返回诗词展</a><button class="btn btn-solid" id="btnEnter3D" type="button">进入 3D 展厅</button></div>
     </header>
     <div class="flat-grid">
       <nav class="flat-nav" id="flatNav" aria-label="展品目录"></nav>
@@ -132,8 +135,7 @@
   </div>
 </div>
 
-<script src="vendor/three.min.js"></script>
 <script src="data.js"></script>
-<script src="hall.js"></script>
+<script src="text.js"></script>
 </body>
 </html>

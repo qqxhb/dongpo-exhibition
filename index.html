@@ -1572,8 +1572,10 @@ footer{
   .poem .seal{opacity:.92;transform:rotate(-5deg);}
 }
 </style>
+<link rel="stylesheet" href="assets/exhibition.css">
 </head>
 <body>
+<a class="skip-link" href="#prologue">跳到展览正文</a>
 
 <div class="ambient" aria-hidden="true"></div>
 <div class="vignette" aria-hidden="true"></div>
@@ -1588,19 +1590,26 @@ footer{
       <span class="brand-en">DONGPO · 1037—1101</span>
     </span>
   </a>
+  <div class="top-actions">
+  <a class="top-link interactive-link" href="#ask">东坡四问</a>
+  <a class="top-link" href="3d/">3D 展厅</a>
   <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu">
-    <span>目次</span>
+    <span>作品目录</span>
     <span class="bars" aria-hidden="true"><i></i><i></i></span>
   </button>
+  </div>
 </header>
 
 <!-- 目次 -->
-<div class="menu" id="menu" aria-hidden="true">
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="展览与作品目录" aria-hidden="true" inert>
   <div class="menu-inner">
     <div class="menu-head">
-      <p class="cn">目次</p>
-      <p class="en">CONTENTS</p>
+      <p class="cn">在诗里，遇见东坡</p>
+      <button class="menu-close" id="menuClose" type="button" aria-label="关闭作品目录">×</button>
     </div>
+    <div class="catalog-layout">
+    <div>
+    <p class="catalog-heading">按人生足迹</p>
     <ul class="menu-list">
       <li class="menu-item"><a href="#prologue" data-nav><span class="m-no">00</span><span class="m-cn">雪泥</span><span class="m-meta">1037—1071 · 眉山 / 凤翔</span></a></li>
       <li class="menu-item"><a href="#ch1" data-nav><span class="m-no">01</span><span class="m-cn">湖山</span><span class="m-meta">1071—1079 · 杭州 / 密州</span></a></li>
@@ -1609,6 +1618,18 @@ footer{
       <li class="menu-item"><a href="#ch4" data-nav><span class="m-no">04</span><span class="m-cn">岭南</span><span class="m-meta">1094—1100 · 惠州 / 儋州</span></a></li>
       <li class="menu-item"><a href="#coda" data-nav><span class="m-no">05</span><span class="m-cn">归</span><span class="m-meta">1101 · 常州</span></a></li>
     </ul>
+    </div>
+    <div class="work-catalog">
+      <label class="catalog-heading" for="workSearch">找一首熟悉的诗</label>
+      <div class="search-field">
+        <input id="workSearch" type="search" placeholder="搜作品名、词牌或诗句" autocomplete="off" aria-controls="workResults" aria-describedby="searchStatus">
+        <button class="search-clear" id="searchClear" type="button" hidden>清空</button>
+      </div>
+      <p class="search-status" id="searchStatus" role="status" aria-live="polite"></p>
+      <ul class="work-results" id="workResults"></ul>
+      <div class="search-empty" id="searchEmpty" hidden>没有找到这句诗。试试“明月”“定风波”或“赤壁”。<br><button id="showAllWorks" type="button">查看全部作品</button></div>
+    </div>
+    </div>
     <div class="menu-foot">
       <span>十五首诗词 · 两篇文</span>
       <span>诗作录自通行本</span>
@@ -1631,17 +1652,25 @@ footer{
 <main>
   <!-- 首屏 -->
   <section class="hero" id="top">
+    <div class="hero-landscape" aria-hidden="true"></div>
     <canvas id="mist" aria-hidden="true"></canvas>
     <div class="hero-grid" aria-hidden="true"></div>
     <div class="moon" aria-hidden="true"></div>
 
     <div class="hero-main">
-      <p class="kicker">苏轼诗词展 · SU SHI · 1037—1101</p>
+      <p class="kicker">苏轼诗词线上展览 · 1037—1101</p>
       <div class="hero-line">
         <h1 class="hero-title"><span>东</span><span>坡</span></h1>
         <span class="seal hero-seal" aria-hidden="true">東坡</span>
       </div>
       <p class="hero-sub">一蓑烟雨任平生</p>
+      <p class="hero-description">他把人生的起落，写成了我们的日常。<br>循着十七篇诗文，走近一个有悲欢、有风骨的苏东坡。</p>
+      <div class="hero-actions">
+        <a class="btn btn--solid" href="#prologue">开始观展</a>
+        <a class="btn" href="3d/">走进 3D 展厅</a>
+      </div>
+      <p class="hero-reading-note">六幕人生 · 十七篇诗文 · 可随时离开，下次继续</p>
+      <a class="resume-link" id="resumeLink" hidden><span>继续上次阅读</span><small id="resumeTitle"></small></a>
     </div>
 
     <div class="hero-verse" aria-hidden="true">
@@ -1651,8 +1680,17 @@ footer{
 
     <div class="hero-foot">
       <p>十五首诗词 · 两篇文<br>从眉山到儋州</p>
-      <a class="scroll-cue" href="#prologue"><span>展卷</span><i aria-hidden="true"></i></a>
+      <a class="scroll-cue" href="#visit-guide"><span>选择你的观展方式</span><i aria-hidden="true"></i></a>
       <p class="coord">30.05°N 103.83°E<br>眉山</p>
+    </div>
+  </section>
+
+  <section class="visit-guide" id="visit-guide" aria-labelledby="guideTitle">
+    <div class="guide-heading"><h2 id="guideTitle">不必赶路，随心入展</h2><p>从一首诗开始，也是一场相逢。</p></div>
+    <div class="visit-options">
+      <a class="visit-option" href="#prologue"><span class="option-meta">循着时间 · 完整阅读</span><strong>读懂他的一生</strong><p>从雪泥鸿爪到黄州赤壁，再到岭南。看诗句如何从人生里生长出来。</p><span class="option-link">从序章读起</span></a>
+      <button class="visit-option" id="exploreWorks" type="button"><span class="option-meta">随心发现 · 自由选读</span><strong>赴一场诗的重逢</strong><p>记得一句词，或只想读读月亮？从作品、词牌和诗句里找到你的入口。</p><span class="option-link">打开作品目录</span></button>
+      <a class="visit-option" href="3d/"><span class="option-meta">沉浸漫游 · 可走动的展厅</span><strong>走进山水与月色</strong><p>在展厅里走一走，靠近一件作品，停下来读。也可随时切换纯文字。</p><span class="option-link">进入 3D 展厅</span></a>
     </div>
   </section>
 
@@ -1698,7 +1736,7 @@ footer{
     </div>
 
     <!-- 第一首 -->
-    <article class="poem reveal">
+    <article class="poem reveal" id="work-01">
       <div class="poem-inner">
         <div class="verse-wrap">
           <div class="verse" style="--fs:clamp(20px,2vw,27px)">
@@ -1732,7 +1770,7 @@ footer{
       <p class="ch-coord reveal">30.25°N 120.15°E<br>HANGZHOU</p>
     </header>
 
-    <article class="poem reveal">
+    <article class="poem reveal" id="work-02">
       <div class="poem-inner">
         <div class="verse-wrap">
           <div class="verse" style="--fs:clamp(22px,2.3vw,30px)">
@@ -1751,7 +1789,7 @@ footer{
       </div>
     </article>
 
-    <article class="poem reveal flip">
+    <article class="poem reveal flip" id="work-03">
       <div class="poem-inner">
         <div class="verse-wrap">
           <div class="verse" style="--fs:clamp(22px,2.3vw,30px)">
@@ -1770,7 +1808,7 @@ footer{
       </div>
     </article>
 
-    <article class="poem reveal">
+    <article class="poem reveal" id="work-04">
       <div class="poem-inner">
         <div class="verse-wrap">
           <div class="verse" style="--fs:clamp(18px,1.8vw,23px)">
@@ -1795,7 +1833,7 @@ footer{
       </div>
     </article>
 
-    <article class="poem reveal flip">
+    <article class="poem reveal flip" id="work-05">
       <div class="poem-inner">
         <div class="verse-wrap">
           <div class="verse" style="--fs:clamp(18px,1.78vw,23px)">
@@ -1835,7 +1873,7 @@ footer{
       <p class="ch-coord reveal">30.45°N 114.88°E<br>HUANGZHOU</p>
     </header>
 
-    <article class="poem reveal">
+    <article class="poem reveal" id="work-06">
       <div class="poem-inner">
         <div class="verse-wrap">
           <div class="verse" style="--fs:clamp(19px,1.95vw,25px)">
@@ -1858,7 +1896,7 @@ footer{
       </div>
     </article>
 
-    <article class="poem reveal flip">
+    <article class="poem reveal flip" id="work-07">
       <div class="poem-inner">
         <div class="verse-wrap">
           <div class="verse" style="--fs:clamp(18px,1.8vw,23px)">
@@ -1882,7 +1920,7 @@ footer{
     </article>
 
     <!-- 寒食帖 -->
-    <section class="relic reveal">
+    <section class="relic reveal" id="work-08">
       <div class="relic-info">
         <p class="poem-kicker"><span>墨迹</span><i></i><span>元丰五年</span><i></i><span>1082</span></p>
         <h3 class="poem-title">黄州寒食诗帖</h3>
@@ -1914,7 +1952,7 @@ footer{
       <p class="interlude-text">大江东去</p>
     </aside>
 
-    <article class="poem reveal">
+    <article class="poem reveal" id="work-09">
       <div class="poem-inner">
         <div class="verse-wrap">
           <div class="verse" style="--fs:clamp(17px,1.7vw,22px)">
@@ -1942,7 +1980,7 @@ footer{
     </article>
 
     <!-- 文 · 前赤壁赋 -->
-    <article class="prose fu reveal">
+    <article class="prose fu reveal" id="work-10">
       <div class="prose-head">
         <div class="prose-id">
           <p class="prose-chip"><b>文</b><span>赋</span></p>
@@ -1966,7 +2004,7 @@ footer{
       </div>
     </article>
 
-    <article class="poem reveal flip">
+    <article class="poem reveal flip" id="work-11">
       <div class="poem-inner">
         <div class="verse-wrap">
           <div class="verse" style="--fs:clamp(18px,1.85vw,24px)">
@@ -1992,7 +2030,7 @@ footer{
     </article>
 
     <!-- 文 · 记承天寺夜游 -->
-    <article class="prose ji reveal">
+    <article class="prose ji reveal" id="work-12">
       <div class="prose-head">
         <div class="prose-id">
           <p class="prose-chip"><b>文</b><span>记</span></p>
@@ -2033,7 +2071,7 @@ footer{
       <p class="ch-coord reveal">29.55°N 115.98°E<br>LUSHAN</p>
     </header>
 
-    <article class="poem reveal">
+    <article class="poem reveal" id="work-13">
       <div class="poem-inner">
         <div class="verse-wrap">
           <div class="verse" style="--fs:clamp(22px,2.35vw,31px)">
@@ -2052,7 +2090,7 @@ footer{
       </div>
     </article>
 
-    <article class="poem reveal flip">
+    <article class="poem reveal flip" id="work-14">
       <div class="poem-inner">
         <div class="verse-wrap">
           <div class="verse" style="--fs:clamp(21px,2.25vw,30px)">
@@ -2084,7 +2122,7 @@ footer{
       <p class="ch-coord reveal">23.11°N 114.42°E<br>HUIZHOU</p>
     </header>
 
-    <article class="poem reveal">
+    <article class="poem reveal" id="work-15">
       <div class="poem-inner">
         <div class="verse-wrap">
           <div class="verse" style="--fs:clamp(22px,2.35vw,31px)">
@@ -2103,7 +2141,7 @@ footer{
       </div>
     </article>
 
-    <article class="poem reveal flip">
+    <article class="poem reveal flip" id="work-16">
       <div class="poem-inner">
         <div class="verse-wrap">
           <div class="verse" style="--fs:clamp(20px,2.1vw,28px)">
@@ -2176,6 +2214,18 @@ footer{
     </div>
   </footer>
 </main>
+
+<aside class="reading-bar" id="readingBar" aria-label="阅读工具" inert>
+  <div class="reading-location"><small id="readingProgress">序 · 雪泥</small><b id="readingTitle">循着诗文，慢慢读</b></div>
+  <div class="reading-controls">
+    <button id="readingCatalog" type="button" aria-haspopup="dialog" aria-controls="menu">目录</button>
+    <span class="reading-divider" aria-hidden="true"></span>
+    <button id="fontSmaller" type="button" aria-label="缩小阅读字号">A−</button>
+    <button id="fontLarger" type="button" aria-label="放大阅读字号">A＋</button>
+    <button id="readingLayout" type="button" aria-pressed="false" aria-label="切换为横排阅读">横排</button>
+  </div>
+  <a class="reading-top" href="#top" aria-label="返回展览首页">顶部</a>
+</aside>
 
 <!-- 诗签 -->
 <div class="draw" id="draw" role="dialog" aria-modal="true" aria-labelledby="drawLine" aria-hidden="true">
@@ -2258,7 +2308,7 @@ footer{
           io.unobserve(e.target);
         }
       });
-    }, { threshold: 0.14, rootMargin: '0px 0px -8% 0px' });
+    }, { threshold: 0, rootMargin: '0px 0px -5% 0px' });
     revealEls.forEach((el) => io.observe(el));
   } else {
     revealEls.forEach((el) => el.classList.add('in'));
@@ -2395,7 +2445,7 @@ footer{
   const shareText = async (text) => {
     const payload = { title: '东坡 · 苏轼诗词展', text, url: location.href };
     if (navigator.share) {
-      try { await navigator.share(payload); return; } catch (e) { /* 用户取消则回退 */ }
+      try { await navigator.share(payload); return; } catch (e) { if (e.name === 'AbortError') return; }
     }
     try {
       await navigator.clipboard.writeText(text + '\n—— 东坡 · 苏轼诗词展\n' + location.href);
@@ -2672,11 +2722,14 @@ footer{
     lockBody();
   }
 
+  let swapping = false;
   function swap(fn) {
     const box = $('#quizInner');
     if (REDUCE) { fn(); return; }
+    swapping = true;
+    box.inert = true;
     box.classList.add('swap');
-    setTimeout(() => { fn(); box.classList.remove('swap'); }, 170);
+    setTimeout(() => { fn(); box.classList.remove('swap'); box.inert = false; swapping = false; }, 170);
   }
 
   function renderIntro() {
@@ -2734,6 +2787,7 @@ footer{
   }
 
   $('#quizInner').addEventListener('click', (e) => {
+    if (swapping) return;
     const opt = e.target.closest('.quiz-opt');
     if (opt) {
       const i = Number(opt.dataset.i);
@@ -2987,6 +3041,9 @@ footer{
 
   /* ---------- 长图弹层 ---------- */
   function openPanel(tag) {
+    shareFile = null;
+    $('#shareSave').disabled = true;
+    $('#shareOpen').hidden = true;
     $('#shareScope').textContent = tag;
     $('#shareImg').hidden = true;
     $('#shareStatus').hidden = false;
@@ -3017,6 +3074,8 @@ footer{
         img.src = shareURL;
         img.hidden = false;
         $('#shareOpen').href = shareURL;
+        $('#shareOpen').hidden = false;
+        $('#shareSave').disabled = false;
         $('#shareStatus').hidden = true;
       }, 'image/png');
     } catch (err) {
@@ -3114,6 +3173,15 @@ footer{
     };
   }
 
+  function collectProseData(article) {
+    return {
+      title: poemTitleOf(article.querySelector('.poem-title')),
+      meta: '文 · ' + kickerParts(article.querySelector('.poem-kicker')).join(' · '),
+      note: plain(article.querySelector('.prose-aside')),
+      stanzas: Array.from(article.querySelectorAll('.fu-text p, .ji-text p')).map((p) => [p.textContent.trim()])
+    };
+  }
+
   function collectCodaData(sec) {
     return {
       title: '自题金山画像',
@@ -3130,8 +3198,8 @@ footer{
     if (sec.id === 'coda') {
       poems = [collectCodaData(sec)];
     } else {
-      Array.from(sec.querySelectorAll('article.poem, section.relic')).forEach((el) => {
-        poems.push(el.classList.contains('relic') ? collectRelicData(el) : collectPoemData(el));
+      Array.from(sec.querySelectorAll('article.poem, article.prose, section.relic')).forEach((el) => {
+        poems.push(el.classList.contains('relic') ? collectRelicData(el) : el.classList.contains('prose') ? collectProseData(el) : collectPoemData(el));
       });
     }
     return {
@@ -3421,7 +3489,7 @@ footer{
           kicker: '長卷 · 選幕',
           title: data.name,
           group: false,
-          right: '整幕 · ' + data.name + ' · ' + data.poems.length + ' 首',
+          right: '整幕 · ' + data.name + ' · ' + data.poems.length + ' 篇',
           foot: data.name + ' · 苏轼诗词展'
         }), 'dongpo-' + safeName(data.name));
       } catch (err) {
@@ -3434,14 +3502,14 @@ footer{
     const secs = [$('#prologue')].concat($$('.chapter')).concat([$('#coda')])
       .filter(Boolean).map(collectSectionData);
     const total = secs.reduce((n, s) => n + s.poems.length, 0);
-    openPanel('全展 · ' + total + ' 首');
+    openPanel('全展 · ' + total + ' 篇');
     setTimeout(() => {
       try {
         showCanvas(makeSectionPoster(secs, {
           kicker: '長卷 · 全展',
           title: '十五首诗词 · 两篇文',
           group: true,
-          right: '全展 · ' + total + ' 首',
+          right: '全展 · ' + total + ' 篇',
           foot: '全展 · 苏轼诗词展'
         }), 'dongpo-quanzhan');
       } catch (err) {
@@ -3451,6 +3519,16 @@ footer{
   }
 
   function mountPosterButtons() {
+    $$('article.prose').forEach((art) => {
+      const host = art.querySelector('.prose-id');
+      if (!host || host.querySelector('[data-poster=prose]')) return;
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'mini-btn';
+      button.dataset.poster = 'prose';
+      button.textContent = '存这一篇';
+      host.appendChild(button);
+    });
     $$('article.poem').forEach((art) => {
       const aside = art.querySelector('.poem-aside');
       if (!aside || aside.querySelector('.work-actions')) return;
@@ -3507,7 +3585,10 @@ footer{
     const btn = e.target.closest('[data-poster]');
     if (!btn) return;
     const kind = btn.dataset.poster;
-    if (kind === 'poem') {
+    if (kind === 'prose') {
+      const art = btn.closest('article.prose');
+      if (art) openSingleData(collectProseData(art), sectionNameOf(art));
+    } else if (kind === 'poem') {
       const art = btn.closest('article.poem');
       if (art) openSingle(art);
     } else if (kind === 'chapter') {
@@ -3545,5 +3626,6 @@ footer{
   }
 })();
 </script>
+<script src="assets/exhibition.js"></script>
 </body>
 </html>

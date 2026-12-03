@@ -64,9 +64,7 @@
     renderer = null;
   }
   if (!renderer) {
-    fallbackTip.hidden = false;
-    buildFlat();
-    enterFlat();
+    window.HALL_LOAD_ERROR = true;
     return;
   }
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
@@ -1119,6 +1117,7 @@
   }
 
   window.addEventListener('keydown', function (e) {
+    if (flatMode || !startEl.classList.contains('gone')) return;
     if (isMoveKey(e.code) || e.code === 'Space') e.preventDefault();
     if (e.code === 'Escape') {
       if (helpEl.classList.contains('open')) { closeHelp(); return; }
@@ -1277,6 +1276,8 @@
       '<div class="fa-body' + (isProse ? ' is-prose' : '') + '">';
     item.lines.forEach(function (ln) { html += '<p>' + ln + '</p>'; });
     html += '</div><p class="fa-note">' + item.note + '</p>';
+    var index = DATA.exhibits.indexOf(item);
+    html += '<nav class="flat-pagination" aria-label="作品翻页"><button class="btn" data-flat-step="-1"' + (index === 0 ? ' disabled' : '') + '>上一篇</button><p class="flat-count">' + (index + 1) + ' / ' + DATA.exhibits.length + '</p><button class="btn" data-flat-step="1"' + (index === DATA.exhibits.length - 1 ? ' disabled' : '') + '>下一篇</button></nav>';
     flatArticle.innerHTML = html;
   }
 
@@ -1285,11 +1286,22 @@
     var links = flatNav.querySelectorAll('.flat-link');
     for (var i = 0; i < links.length; i++) {
       links[i].classList.toggle('active', links[i].getAttribute('data-id') === item.id);
+      if (links[i].getAttribute('data-id') === item.id) links[i].setAttribute('aria-current', 'true');
+      else links[i].removeAttribute('aria-current');
     }
     if (flatMode) flatEl.scrollTop = 0;
+    if (flatMode) {
+      var url = new URL(window.location.href);
+      url.hash = item.id;
+      window.history.replaceState(null, '', url.pathname + url.search + url.hash);
+      flatArticle.setAttribute('tabindex', '-1');
+      flatArticle.focus({ preventScroll: true });
+      flatArticle.scrollIntoView({ block: 'start' });
+    }
   }
 
   function buildFlat() {
+    flatNav.innerHTML = '';
     DATA.chapters.forEach(function (ch) {
       var items = DATA.exhibits.filter(function (e) { return e.chapter === ch.id; });
       if (!items.length) return;
@@ -1321,17 +1333,27 @@
     document.body.classList.add('is-flat');
     startEl.classList.add('gone');
     flatEl.setAttribute('aria-hidden', 'false');
+    flatEl.inert = false;
     closeDrawer();
     closeHelp();
     hidePrompt();
     flatEl.scrollTop = 0;
+    var url = new URL(window.location.href);
+    url.searchParams.set('view', 'text');
+    window.history.replaceState(null, '', url.pathname + url.search + url.hash);
+    flatArticle.setAttribute('tabindex', '-1');
+    flatArticle.focus({ preventScroll: true });
   }
 
   function enter3D() {
     flatMode = false;
     document.body.classList.remove('is-flat');
     flatEl.setAttribute('aria-hidden', 'true');
+    flatEl.inert = true;
     startEl.classList.add('gone');
+    var url = new URL(window.location.href);
+    url.searchParams.delete('view');
+    window.history.replaceState(null, '', url.pathname + url.search + url.hash);
     startLoop();
     if (!hintFaded) {
       window.setTimeout(function () { hintEl.classList.add('fade'); hintFaded = true; }, 8000);
